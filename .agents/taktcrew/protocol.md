@@ -217,8 +217,11 @@ read, print or copy a credential.
 ## Branches
 
 The board issues every card its branch: `card.branch`. Never make up or rename one. Its **base** is
-`card.baseBranch`: the feature's branch for a card under a feature, else the default branch. `card.branch`
-missing, or a base that does not exist → `report_result failed` naming it.
+`card.baseBranch`: the branch of the nearest card above yours that has a pushed, unmerged one, else the default
+branch; an open review unit keeps its target. So a subtask starts from its story's branch and merges back into
+it. `card.baseBranch` missing → `notice` says why: call `get_card` again after a minute, and never take another
+branch instead. `card.branch` missing, still no base, or a base that does not exist → `report_result failed`
+naming it. What your subtasks must see is pushed **before** `create_subtask`: an unpushed branch is no base.
 
 ### Up to date
 
@@ -229,7 +232,8 @@ Before any other work:
    `git switch -c <branch> origin/<base> --no-track`, then `push` at once, so that later stages find it.
 3. `git merge --no-edit origin/<base>`, and `push` when that made a commit.
 
-A card merges only its base: never the default branch into a card of a feature.
+A card merges only its base: never the default branch into a card of a feature, and neither the feature's nor
+the default branch into a card whose base is another card's branch.
 
 - **A conflict is yours to resolve, without asking.** Read both sides, keep the intent of both, build and test
   what you can run, commit, `push`, and name the files in your summary.
