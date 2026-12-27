@@ -68,7 +68,7 @@ All in one message (protocol §This session). The prompt gives only the data: th
 path, the base, the branch, the reviewed head, the files and the question. Nothing of your conclusions.
 
 Then open each finding's code and try to refute it; only what you confirmed counts. A lens that failed is started once more, else do
-it yourself from its file (`.codex/agents/<name>.toml`) and say so.
+it yourself from its file (`.codex/agents/<name>.toml` or `.agents/agents/<name>.md`) and say so.
 
 **What blocks**: the code gives a wrong result, loses or exposes data, opens a hole, exhausts a resource, or breaks the project's
 architecture. A finding names `file:line`, the concrete input or state, and the harm. Taste, hypotheticals and extra hardening are

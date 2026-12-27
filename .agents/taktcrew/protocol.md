@@ -139,8 +139,13 @@ turn.
 
 ## This session
 
-- **Files**: read with `rg -n` and `sed -n '<a>,<b>p'`, change with `apply_patch`; never with a script or a
-  heredoc.
+More than one program runs sessions from this folder, and they name their tools differently. Where a rule names a tool you
+do not have, use the one of yours that does the same.
+
+- **Files**: read with your tools for reading and searching files, or with `rg -n` and `sed -n '<a>,<b>p'`; change with
+  `apply_patch`, or with your tools for writing a file and replacing text in it. Never with a script or a heredoc.
+- **The board's tools** may be reached through `call_mcp_tool`, server `board`. When an answer was put into a file because it is
+  long, read that file to its end.
 - **On Windows the shell is PowerShell**: send one command per call where these rules join them with `&&`, read a
   variable as `$env:NAME` instead of `printenv NAME`, and when a tool's script is refused call its `.cmd` (`npm.cmd`).
 - **`git fetch origin` that fails with "Could not read from remote repository"**: the sandbox does not let git start its
@@ -148,16 +153,21 @@ turn.
   `git --git-dir="$(git remote get-url origin)" bundle create <temp folder>/origin.bundle --branches`, then
   `git fetch <temp folder>/origin.bundle "+refs/heads/*:refs/remotes/origin/*"`. It is no reason to fail or to work on
   an old base.
-- **A sub-agent** is one `spawn_agent` call, read-only: the built-in `explorer`, or for a lens the agent type of
-  that name. Spawn those that belong together at once, then `wait` for all of them; never leave one unwaited: a
-  silent session is stopped by the Workplace.
-- **A long run** goes in the foreground with a timeout long enough for it. When it must run in the background,
-  send its output to a file in the attempt's temp folder and wait for its end once, not in many short looks.
+- **A sub-agent** is read-only. Start those that belong together at once and take the answer of every one: a silent session
+  is stopped by the Workplace.
+  - With `spawn_agent`: the built-in `explorer`, or for a lens the agent type of that name; then `wait` for all of them.
+  - With `invoke_subagent`: the built-in type `research`, or for a lens the type of that name, several in one call. The
+    answer comes later as a message. When nothing else is left to do until then, end your turn without a terminal
+    tool: the message wakes you. Never do the sub-agent's work yourself meanwhile, and never end the session before it answered.
+- **A long run** goes in the foreground with a timeout long enough for it. When it must run in the background, or your
+  shell moves it there by itself, wait for its end once, not in many short looks; send the output of one you start
+  in the background yourself to a file in the attempt's temp folder.
 - **A server** starts in the background with its output in a file; wait until it answers, then use it.
-- **An image** is looked at with the image viewing tool.
+- **An image** is looked at with your tool for viewing images or files.
 - **The sandbox** may refuse a write outside the checkout (a package manager's cache) or the network. Point the
   tool at a folder inside the attempt's temp folder when it has an option for that; otherwise `report_result
-  failed` naming the folder or the network, so that a person adds it to the permission group's Codex tab.
+  failed` naming the folder or the network, so that a person adds it to your provider's tab of the permission group.
+  Never ask to run a command outside the sandbox (`BypassSandbox`): it is refused.
 
 **The attempt's temp folder** is the value of `BOARD_ATTEMPT_TEMP`: read it once with `printenv
 BOARD_ATTEMPT_TEMP` and write the path out in later commands. Scripts, logs and screenshots go there, never
